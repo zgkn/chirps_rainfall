@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Mean daily rainfall of one month from CHIRPS v3.0 daily files, over the domain of the sat_rainfall project.
+"""Mean daily rainfall of a period from CHIRPS v3.0 daily files, over the domain of the sat_rainfall project.
 
     python chirps_month.py --month 2026-10 --out out --assets ../model_forecast
+    python chirps_month.py --start 2026-11-16 --end 2026-12-15 --out out          # any period, final and preliminary mixed
 
-For every day of the month the global daily GeoTIFF of the chosen stream is downloaded (one at a time, spaced out, deleted
-after use), cropped to 84-156E, 12S-50N and averaged. As a check the official CHC monthly product of the same month is cropped
-the same way and compared. Writes <out>/chirps_<month>_mean.png and <out>/report.json.
+For every day of the period the global daily GeoTIFF is downloaded (one at a time, spaced out, deleted after use), cropped to
+84-156E, 12S-50N and averaged per cell over the days that have data. With --stream auto (the default) each day comes from the
+FINAL `sat` file when it exists and from the PRELIMINARY file otherwise: the final files of a month appear in the third week of
+the next month, the preliminary ones about 2 days after the day. The report and the picture say which days were preliminary.
+For a whole calendar month with every day found, the official CHC monthly product (final, or preliminary when preliminary
+days were used) is cropped the same way and compared. Writes <out>/chirps_<period>_mean.png and <out>/report.json.
 
 Streams (folders of https://data.chc.ucsb.edu/products/CHIRPS/v3.0/):
-  sat      daily/final/sat/<yyyy>/chirps-v3.0.sat.<yyyy>.<mm>.<dd>.tif        final, complete in the 3rd week of the next month
+  sat      daily/final/sat/<yyyy>/chirps-v3.0.sat.<yyyy>.<mm>.<dd>.tif        final
   rnl      daily/final/rnl/<yyyy>/chirps-v3.0.rnl.<yyyy>.<mm>.<dd>.tif        final, ERA5-based daily split
-  prelim   daily/prelim/sat/<yyyy>/chirps-v3.0.prelim.<yyyy>.<mm>.<dd>.tif    preliminary, about 2 days after the day
+  prelim   daily/prelim/sat/<yyyy>/chirps-v3.0.prelim.<yyyy>.<mm>.<dd>.tif    preliminary
+  auto     sat, then prelim for the days without a final file
 The grid, the missing-data value and the data type are read from the files, not assumed.
 """
 import argparse
@@ -35,7 +40,9 @@ DOMAIN = (84.0, -12.0, 156.0, 50.0)                                       # west
 STREAMS = {"sat": "daily/final/sat/{Y}/chirps-v3.0.sat.{Y}.{m}.{d}.tif",
            "rnl": "daily/final/rnl/{Y}/chirps-v3.0.rnl.{Y}.{m}.{d}.tif",
            "prelim": "daily/prelim/sat/{Y}/chirps-v3.0.prelim.{Y}.{m}.{d}.tif"}
+ORDER = {"auto": ["sat", "prelim"], "sat": ["sat"], "rnl": ["rnl"], "prelim": ["prelim"]}      # streams tried, in this order
 MONTHLY = "monthly/global/tifs/chirps-v3.0.{Y}.{m}.tif"
+PRELIM_MONTHLY = "prelim/monthly/global/tifs/chirps-v3.0.{Y}.{m}.tif"
 TEXTS = ["daily/readme.txt", "daily/final/readme.txt", "daily/prelim/readme.txt"]
 # mean daily rain (mm/day) classes, in the blue ramp of the sat_rainfall page
 BINS = [0.5, 1, 2, 3, 5, 8, 12, 16, 20, 30]
@@ -110,15 +117,23 @@ def domain_mean(a, meta):
     return float((a[ok] * w[ok]).sum() / w[ok].sum()) if ok.any() else None
 
 
-def month_mean(root, stream, year, month, work, bounds=DOMAIN):
-    """Mean of the daily files of a month. Returns a dict: mean/total/count fields, per-day numbers, days that were missing."""
+def period_mean(root, streams, start, end, work, bounds=DOMAIN):
+    """Mean of the daily files from `start` to `end` (inclusive). Each day comes from the first of `streams` that has its file
+    (final before preliminary in `auto`). Returns a dict: used, missing (ISO dates), per_day (with the stream of each day) and,
+    when anything was found, the fields mean / total / count."""
     s = c = meta = None
     per_day, missing = [], []
-    for d in range(1, calendar.monthrange(year, month)[1] + 1):
-        day = dt.date(year, month, d)
-        tif = Path(work) / f"day{d:02d}.tif"
-        if download(url_of(STREAMS[stream], day, root), tif) is None:
-            missing.append(d)
+    day = start
+    while day <= end:
+        tif = Path(work) / f"day_{day:%Y%m%d}.tif"
+        got = None
+        for stream in streams:
+            if download(url_of(STREAMS[stream], day, root), tif) is not None:
+                got = stream
+                break
+        if got is None:
+            missing.append(day.isoformat())
+            day += dt.timedelta(days=1)
             continue
         a, m = read_crop(tif, bounds)
         tif.unlink()
@@ -129,13 +144,19 @@ def month_mean(root, stream, year, month, work, bounds=DOMAIN):
         ok = np.isfinite(a)
         s[ok] += a[ok]
         c[ok] += 1
-        per_day.append({"day": d, "domain_mean_mm": None if not ok.any() else round(domain_mean(a, m), 3),
-                        "cells_with_data": int(ok.sum())})
+        per_day.append({"day": day.isoformat(), "stream": got,
+                        "domain_mean_mm": None if not ok.any() else round(domain_mean(a, m), 3), "cells_with_data": int(ok.sum())})
+        day += dt.timedelta(days=1)
     if s is None:
         return {"used": 0, "missing": missing}
     return {"used": len(per_day), "missing": missing, "per_day": per_day, "meta": meta, "count": c,
             "mean": np.where(c > 0, s / np.maximum(c, 1), np.nan).astype("float32"),
             "total": np.where(c > 0, s, np.nan).astype("float32")}
+
+
+def month_mean(root, stream, year, month, work, bounds=DOMAIN):
+    return period_mean(root, ORDER[stream], dt.date(year, month, 1), dt.date(year, month, calendar.monthrange(year, month)[1]),
+                       work, bounds)
 
 
 def lines_of(gj):
@@ -205,25 +226,49 @@ def compare(a, b):
             "max_abs_diff": round(float(np.abs(x - y).max()), 3)}
 
 
+def resolve_period(a):
+    """(start, end, label for file names, text for titles) from --month or --start/--end."""
+    if a.start or a.end:
+        if not (a.start and a.end):
+            sys.exit("give both --start and --end (YYYY-MM-DD, both inclusive)")
+        start, end = dt.date.fromisoformat(a.start), dt.date.fromisoformat(a.end)
+        label, text = f"{start}_{end}", f"{start} to {end}"
+    else:
+        y, m = (int(x) for x in (a.month or "2026-10").split("-"))
+        start, end = dt.date(y, m, 1), dt.date(y, m, calendar.monthrange(y, m)[1])
+        label, text = f"{y:04d}-{m:02d}", f"{calendar.month_name[m]} {y}"
+    if end < start:
+        sys.exit(f"--end {end} is before --start {start}")
+    if (end - start).days + 1 > a.max_days:
+        sys.exit(f"{(end - start).days + 1} days is more than --max-days {a.max_days}: every day is one 12-15 MB download from CHC")
+    return start, end, label, text
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--month", default="2026-10", help="YYYY-MM")
-    ap.add_argument("--stream", choices=list(STREAMS), default="sat")
+    ap.add_argument("--month", help="YYYY-MM (default 2026-10 when no --start/--end is given)")
+    ap.add_argument("--start", help="first day, YYYY-MM-DD")
+    ap.add_argument("--end", help="last day, YYYY-MM-DD (inclusive)")
+    ap.add_argument("--stream", choices=list(ORDER), default="auto", help="auto = final sat, then preliminary (default)")
+    ap.add_argument("--max-days", type=int, default=93, help="refuse longer periods (default 93)")
     ap.add_argument("--root", default=ROOT)
     ap.add_argument("--out", type=Path, default=Path("out"))
     ap.add_argument("--assets", type=Path, help="folder with coastlines.geojson (a model_forecast checkout)")
     ap.add_argument("--no-crosscheck", action="store_true", help="skip the official monthly product")
     a = ap.parse_args(argv)
-    year, month = (int(x) for x in a.month.split("-"))
+    start, end, label, text = resolve_period(a)
+    ndays = (end - start).days + 1
+    whole_month = start.day == 1 and end == dt.date(start.year, start.month, calendar.monthrange(start.year, start.month)[1])
     a.out.mkdir(parents=True, exist_ok=True)
     t0 = time.monotonic()
-    report = {"month": a.month, "stream": a.stream, "root": a.root, "domain_west_south_east_north": list(DOMAIN), "status": None}
+    report = {"label": label, "period": {"start": start.isoformat(), "end": end.isoformat(), "days": ndays}, "stream": a.stream,
+              "streams_tried_in_order": ORDER[a.stream], "root": a.root, "domain_west_south_east_north": list(DOMAIN), "status": None}
 
     def finish(status, code, message):
         report.update(status=status, message=message, requests=STATS["requests"], megabytes=round(STATS["bytes"] / 1e6, 1),
                       seconds=round(time.monotonic() - t0))
         (a.out / "report.json").write_text(json.dumps(report, indent=1))
-        line = f"chirps {a.month} {a.stream}: {status}: {message}"
+        line = f"chirps {label} {a.stream}: {status}: {message}"
         print(line)
         if os.environ.get("GITHUB_ACTIONS"):
             print("::notice title=chirps::" + line.replace("%", "%25").replace("\n", "%0A"))
@@ -233,11 +278,13 @@ def main(argv=None):
         for rel in TEXTS:                                                # CHC's own words on units, missing values and latency
             if download(a.root.rstrip("/") + "/" + rel, Path(work) / "t.txt"):
                 (a.out / rel.replace("/", "_")).write_text((Path(work) / "t.txt").read_text(errors="replace"))
-        r = month_mean(a.root, a.stream, year, month, work)
-        report.update(days_in_month=calendar.monthrange(year, month)[1], days_used=r["used"], days_missing=r["missing"])
+        r = period_mean(a.root, ORDER[a.stream], start, end, work)
+        days_prelim = [p["day"] for p in r.get("per_day", []) if p["stream"] == "prelim"]
+        days_final = [p["day"] for p in r.get("per_day", []) if p["stream"] != "prelim"]
+        report.update(days_used=r["used"], days_final=days_final, days_prelim=days_prelim, days_missing=r["missing"])
         if not r["used"]:
-            return finish("no-files", 2, f"no daily file of {a.month} in the {a.stream} stream is on the server")
-        meta, mean, ndays = r["meta"], r["mean"], r["used"]
+            return finish("no-files", 2, f"no daily file of {text} is on the server (streams tried: {', '.join(ORDER[a.stream])})")
+        meta, mean = r["meta"], r["mean"]
         ok = np.isfinite(mean)
         j, i = np.unravel_index(np.nanargmax(mean), mean.shape)
         report.update(grid=meta, cells=int(mean.size), cells_with_data=int(ok.sum()), land_share=round(float(ok.mean()), 4),
@@ -248,30 +295,35 @@ def main(argv=None):
                                            "lon": round(meta["lon_w"] + (i + 0.5) * meta["d"], 3)},
                       total_mm={"max": round(float(np.nanmax(r["total"])), 1), "mean": round(float(np.nanmean(r["total"])), 1)})
         other, other_label = None, None
-        if not a.no_crosscheck:
+        if a.no_crosscheck:
+            pass
+        elif not (whole_month and not r["missing"]):
+            report["crosscheck_vs_official_monthly"] = {"skipped": "only for a whole calendar month with every day found"}
+        else:
+            kind, pattern = ("preliminary", PRELIM_MONTHLY) if days_prelim else ("final", MONTHLY)
             tif = Path(work) / "monthly.tif"
-            if download(url_of(MONTHLY, dt.date(year, month, 1), a.root), tif):
+            if download(url_of(pattern, start, a.root), tif):
                 official, _ = read_crop(tif)
-                days = calendar.monthrange(year, month)[1]
-                other, other_label = official / days, f"official CHC monthly product / {days} days (mm/day)"
                 if official.shape == mean.shape:
-                    report["crosscheck_vs_official_monthly"] = compare(r["total"], official) | {"note": "total of the daily files vs "
-                                                                                                "the monthly product, mm/month"}
+                    report["crosscheck_vs_official_monthly"] = compare(r["total"], official) | {
+                        "compared_with": f"official CHC {kind} monthly product", "note": "total of the daily files vs the monthly "
+                        "product, mm/month"}
+                    other, other_label = official / ndays, f"official CHC {kind} monthly product / {ndays} days (mm/day)"
                 else:
                     report["crosscheck_vs_official_monthly"] = {"error": f"grid differs: {official.shape} vs {mean.shape}"}
-                    other = None
             else:
-                report["crosscheck_vs_official_monthly"] = {"error": "monthly product not on the server"}
+                report["crosscheck_vs_official_monthly"] = {"error": f"the {kind} monthly product is not on the server"}
         coast = []
         if a.assets and (a.assets / "coastlines.geojson").exists():
             coast = lines_of(json.loads((a.assets / "coastlines.geojson").read_text()))
+        parts = [f"{len(days_final)} final"] + ([f"{len(days_prelim)} PRELIMINARY (may still be revised)"] if days_prelim else [])
         miss = f", {len(r['missing'])} day(s) missing" if r["missing"] else ""
-        draw(mean, other, meta, f"CHIRPS v3.0 ({a.stream}): mean daily rainfall, {calendar.month_name[month]} {year}",
-             f"{ndays} of {report['days_in_month']} daily files{miss}; land only (CHIRPS has no ocean data); domain {DOMAIN[0]:g}-{DOMAIN[2]:g}E, "
-             f"{-DOMAIN[1]:g}S-{DOMAIN[3]:g}N", f"mean of the daily {a.stream} files (mm/day)", other_label, coast,
-             a.out / f"chirps_{a.month}_mean.png")
+        draw(mean, other, meta, f"CHIRPS v3.0: mean daily rainfall, {text}" + (" (incl. preliminary data)" if days_prelim else ""),
+             f"{r['used']} of {ndays} daily files ({', '.join(parts)}){miss}; land only (no ocean data); domain {DOMAIN[0]:g}-{DOMAIN[2]:g}E, "
+             f"{-DOMAIN[1]:g}S-{DOMAIN[3]:g}N", "mean of the daily files (mm/day)", other_label, coast, a.out / f"chirps_{label}_mean.png")
     status = "ok" if not r["missing"] else "partial"
-    return finish(status, 0, f"{ndays} daily files averaged, domain mean {report['domain_mean_mm_per_day']} mm/day over land "
+    pre = f", {len(days_prelim)} of them preliminary" if days_prelim else ""
+    return finish(status, 0, f"{r['used']} daily files averaged{pre}, domain mean {report['domain_mean_mm_per_day']} mm/day over land "
                              f"({report['land_share']:.0%} of the cells)")
 
 

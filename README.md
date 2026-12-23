@@ -21,14 +21,22 @@ Base: `https://data.chc.ucsb.edu/products/CHIRPS/v3.0/`. Folder index pages are 
 * The README of CHC does not state the units or the missing-data value, so `chirps_month.py` reads them from the files and
   reports them (`report.json`).
 
-## Monthly mean map
+## Mean rainfall of a period
 
-`chirps_month.py` averages the daily files of a month over the domain (one file at a time, spaced out, each deleted after use),
-and draws the map beside the official monthly product / days as a check. Workflow *CHIRPS monthly mean* (manual); the
-picture and `report.json` go to the branch `plot-out`.
+`chirps_month.py` averages the daily files of a month, or of any `--start`..`--end` period, over the domain (one file at a time,
+spaced out, each deleted after use). **Each day uses the final `sat` file when it exists and the preliminary file otherwise**
+(`--stream auto`, the default), because final files of a month only appear in the third week of the next month while the
+preliminary ones are about 2 days late. `report.json` lists the days from each stream (`days_final`, `days_prelim`,
+`days_missing`) and the picture says when preliminary data are included (they may still be revised). `--stream sat` means final
+only. For a whole calendar month with every day found, the map is drawn beside the official CHC monthly product / days as a check
+(the preliminary monthly product when preliminary days were used); other periods have no such check.
+
+Workflow *CHIRPS mean rainfall of a period* (manual): month, or start and end. The picture and `report.json` go to the branch
+`plot-<period>` (for example `plot-2026-10` or `plot-2026-11-16_2026-12-15`); `plot-out` holds the first October 2026 run.
 
 ```
 pip install -r requirements.txt pytest
-python -m pytest -q                       # synthetic GeoTIFFs and a local server; nothing contacts CHC
+python -m pytest -q                                    # synthetic GeoTIFFs and a local server; nothing contacts CHC
 python chirps_month.py --month 2026-10 --assets ../model_forecast --out out
+python chirps_month.py --start 2026-11-16 --end 2026-12-15 --out out     # final days, then preliminary days
 ```

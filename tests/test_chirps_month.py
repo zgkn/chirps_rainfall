@@ -83,15 +83,20 @@ def local(monkeypatch):
 def site(tmp_path):
     sites = []
 
-    def make(days, stream="sat", year=2026, month=2, monthly=True, flaky=(), **kw):
+    def make(days, stream="sat", year=2026, month=2, monthly=True, flaky=(), prelim=(), prelim_monthly=None, **kw):
+        """days: days with a final file (value = the day number); prelim: days with a preliminary file (value = 100 + day)."""
         files = {}
         for d in days:
-            day = dt.date(year, month, d)
             p = tmp_path / f"src{d}.tif"
             files["/chirps/" + cm.STREAMS[stream].format(Y=year, m=f"{month:02d}", d=f"{d:02d}")] = make_tif(p, float(d), **kw)
-        if monthly:                                          # the monthly product is the total of the days
+        for d in prelim:
+            p = tmp_path / f"pre{d}.tif"
+            files["/chirps/" + cm.STREAMS["prelim"].format(Y=year, m=f"{month:02d}", d=f"{d:02d}")] = make_tif(p, 100.0 + d, **kw)
+        if monthly:                                          # the final monthly product is the total of the final days
             files["/chirps/" + cm.MONTHLY.format(Y=year, m=f"{month:02d}")] = make_tif(
                 tmp_path / "monthly.tif", float(sum(days)), slope=kw.get("slope", 0.0) * len(days))
+        if prelim_monthly is not None:
+            files["/chirps/" + cm.PRELIM_MONTHLY.format(Y=year, m=f"{month:02d}")] = make_tif(tmp_path / "pm.tif", float(prelim_monthly))
         s = Site(files, flaky=["/chirps/" + f for f in flaky])
         sites.append(s)
         return s
@@ -139,14 +144,14 @@ def test_the_month_mean_is_the_mean_of_the_days(site, tmp_path):
     assert r["used"] == 28 and r["missing"] == []
     land = np.isfinite(r["mean"])
     assert land.sum() == 400 and np.allclose(r["mean"][land], 14.5) and np.allclose(r["total"][land], 406.0)
-    assert r["count"][land].min() == 28 and [p["day"] for p in r["per_day"]][:2] == [1, 2]
+    assert r["count"][land].min() == 28 and [p["day"] for p in r["per_day"]][:2] == ["2026-02-01", "2026-02-02"]
     assert r["per_day"][2]["domain_mean_mm"] == pytest.approx(3.0)
 
 
 def test_days_that_are_not_on_the_server_are_listed_and_left_out(site, tmp_path):
     s = site(range(1, 26))                                                           # days 26-28 are missing
     r = cm.month_mean(s.root, "sat", 2026, 2, tmp_path)
-    assert r["used"] == 25 and r["missing"] == [26, 27, 28]
+    assert r["used"] == 25 and r["missing"] == ["2026-02-26", "2026-02-27", "2026-02-28"]
     assert np.allclose(r["mean"][np.isfinite(r["mean"])], 13.0)
 
 
@@ -165,7 +170,7 @@ def test_a_download_that_dies_half_way_is_tried_again(site, tmp_path):
     key = cm.STREAMS["sat"].format(Y=2026, m="02", d="02")
     s = site(range(1, 4), flaky=[key])
     r = cm.month_mean(s.root, "sat", 2026, 2, tmp_path)
-    assert 2 in [p["day"] for p in r["per_day"]]
+    assert "2026-02-02" in [p["day"] for p in r["per_day"]]
     assert sum(1 for q in s.log if q["path"].endswith("2026.02.02.tif")) == 2          # one cut, one good
 
 
@@ -174,12 +179,12 @@ def test_the_whole_run_draws_the_map_and_checks_against_the_monthly_product(site
     out = tmp_path / "out"
     assert cm.main(["--month", "2026-02", "--root", s.root, "--out", str(out)]) == 0
     r = json.loads((out / "report.json").read_text())                                # strict JSON: no NaN anywhere
-    assert r["status"] == "ok" and r["days_used"] == 28 and r["days_missing"] == []
+    assert r["status"] == "ok" and r["days_used"] == 28 and r["days_missing"] == [] and r["days_prelim"] == []
     assert r["land_share"] == pytest.approx(400 / (124 * 144), abs=1e-4)
     assert r["max_mean_mm_per_day"]["value"] == pytest.approx(14.5 + 0.01 * 19, abs=0.01)
     cc = r["crosscheck_vs_official_monthly"]
     assert cc["cells"] == 400 and cc["relative_bias_percent"] == 0 and cc["correlation"] == 1.0 and cc["max_abs_diff"] < 1e-3
-    assert (out / "chirps_2026-02_mean.png").stat().st_size > 20000
+    assert (out / "chirps_2026-02_mean.png").stat().st_size > 20000 and r["period"] == {"start": "2026-02-01", "end": "2026-02-28", "days": 28}
     assert {q["agent"] for q in s.log} == {cm.USER_AGENT} and all(q["auth"] is None for q in s.log)
 
 
@@ -196,7 +201,8 @@ def test_a_partial_month_is_flagged(site, tmp_path):
     out = tmp_path / "out"
     assert cm.main(["--month", "2026-02", "--root", s.root, "--out", str(out), "--no-crosscheck"]) == 0
     r = json.loads((out / "report.json").read_text())
-    assert r["status"] == "partial" and r["days_missing"] == list(range(20, 29)) and "crosscheck_vs_official_monthly" not in r
+    assert r["status"] == "partial" and r["days_missing"] == [f"2026-02-{d}" for d in range(20, 29)]
+    assert "crosscheck_vs_official_monthly" not in r                                 # --no-crosscheck
 
 
 def test_the_requests_are_one_per_file_and_spaced(site, tmp_path, monkeypatch):
@@ -240,3 +246,92 @@ def test_an_http_error_that_is_not_a_missing_file_is_retried_then_raised(tmp_pat
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+# ---- final first, preliminary for the days that have no final file yet ----
+
+def test_final_is_preferred_and_prelim_fills_the_days_without_a_final_file(site, tmp_path):
+    s = site(range(1, 21), prelim=range(15, 29))                       # final 1-20, preliminary 15-28 (15-20 exist in both)
+    r = cm.month_mean(s.root, "auto", 2026, 2, tmp_path)
+    assert r["used"] == 28 and r["missing"] == []
+    streams = {p["day"][-2:]: p["stream"] for p in r["per_day"]}
+    assert [streams[f"{d:02d}"] for d in (1, 20)] == ["sat", "sat"] and [streams[f"{d:02d}"] for d in (21, 28)] == ["prelim", "prelim"]
+    land = np.isfinite(r["mean"])
+    expect = (sum(range(1, 21)) + sum(100 + d for d in range(21, 29))) / 28            # days 15-20 are taken from the final files
+    assert np.allclose(r["mean"][land], expect)
+    asked = [q["path"] for q in s.log]
+    assert not [p for p in asked if "prelim.2026.02.1" in p or "prelim.2026.02.20" in p]          # no preliminary file where there is a final one
+    assert sum(1 for p in asked if "/daily/final/sat/" in p) == 28                   # the final stream was tried for every day first
+
+
+def test_a_day_that_is_in_neither_stream_is_missing(site, tmp_path):
+    s = site(range(1, 11), prelim=range(12, 29))
+    r = cm.month_mean(s.root, "auto", 2026, 2, tmp_path)
+    assert r["used"] == 27 and r["missing"] == ["2026-02-11"]
+
+
+def test_stream_sat_alone_never_falls_back(site, tmp_path):
+    s = site(range(1, 11), prelim=range(1, 29))
+    r = cm.month_mean(s.root, "sat", 2026, 2, tmp_path)
+    assert r["used"] == 10 and len(r["missing"]) == 18
+    assert not [q for q in s.log if "prelim" in q["path"]]
+
+
+def test_any_period_works_also_across_a_year_boundary(site, tmp_path):
+    s = site([], monthly=False, year=2025, month=12, prelim=[30, 31])
+    s.files.update(site([1], year=2026, month=1, monthly=False).files)            # final file of 1 Jan 2026 (a second site's files)
+    s.files.update({"/chirps/" + cm.STREAMS["prelim"].format(Y=2026, m="01", d="02"): make_tif(tmp_path / "x.tif", 102.0)})
+    r = cm.period_mean(s.root, cm.ORDER["auto"], dt.date(2025, 12, 30), dt.date(2026, 1, 2), tmp_path)
+    assert [(p["day"], p["stream"]) for p in r["per_day"]] == [("2025-12-30", "prelim"), ("2025-12-31", "prelim"),
+                                                                 ("2026-01-01", "sat"), ("2026-01-02", "prelim")]
+    assert r["missing"] == [] and np.allclose(r["mean"][np.isfinite(r["mean"])], (130 + 131 + 1 + 102) / 4)
+
+
+def run_main(tmp_path, s, *args):
+    out = tmp_path / "out"
+    code = cm.main(["--root", s.root, "--out", str(out), *args])
+    return code, out, json.loads((out / "report.json").read_text())
+
+
+def test_the_report_says_which_days_were_preliminary(site, tmp_path):
+    s = site(range(1, 21), prelim=range(21, 29), prelim_monthly=0.0)
+    code, out, r = run_main(tmp_path, s, "--month", "2026-02", "--no-crosscheck")
+    assert code == 0 and r["status"] == "ok" and r["days_used"] == 28
+    assert r["days_final"] == [f"2026-02-{d:02d}" for d in range(1, 21)] and r["days_prelim"] == [f"2026-02-{d:02d}" for d in range(21, 29)]
+    assert (out / "chirps_2026-02_mean.png").stat().st_size > 20000
+    assert "preliminary" in r["message"]
+
+
+def test_the_crosscheck_uses_the_preliminary_monthly_product_when_preliminary_days_were_used(site, tmp_path):
+    total = sum(range(1, 21)) + sum(100 + d for d in range(21, 29))
+    s = site(range(1, 21), prelim=range(21, 29), prelim_monthly=total)         # the final monthly product is a different number
+    code, out, r = run_main(tmp_path, s, "--month", "2026-02")
+    cc = r["crosscheck_vs_official_monthly"]
+    assert cc["relative_bias_percent"] == 0 and "preliminary" in cc["compared_with"]
+    assert any("/prelim/monthly/" in q["path"] for q in s.log)
+    assert not any(q["path"] == "/chirps/monthly/global/tifs/chirps-v3.0.2026.02.tif" for q in s.log)       # the final one is not used
+
+
+def test_the_crosscheck_uses_the_final_monthly_product_when_every_day_is_final(site, tmp_path):
+    s = site(range(1, 29), prelim=range(1, 29), prelim_monthly=12345.0)
+    code, out, r = run_main(tmp_path, s, "--month", "2026-02")
+    assert r["crosscheck_vs_official_monthly"]["relative_bias_percent"] == 0 and "final" in r["crosscheck_vs_official_monthly"]["compared_with"]
+    assert not any("/daily/prelim/sat/" in q["path"] or "/prelim/monthly/" in q["path"] for q in s.log)       # not even asked for
+
+
+def test_the_crosscheck_is_skipped_for_a_period_that_is_not_a_whole_month(site, tmp_path):
+    s = site(range(1, 29))
+    code, out, r = run_main(tmp_path, s, "--start", "2026-02-05", "--end", "2026-02-20")
+    assert code == 0 and r["period"] == {"start": "2026-02-05", "end": "2026-02-20", "days": 16}
+    assert "skipped" in r["crosscheck_vs_official_monthly"]
+    assert (out / "chirps_2026-02-05_2026-02-20_mean.png").exists()
+    assert not any("monthly" in q["path"] for q in s.log)
+
+
+def test_bad_periods_are_refused_before_anything_is_downloaded(site, tmp_path):
+    s = site(range(1, 29))
+    for args in (["--start", "2026-02-10"], ["--start", "2026-02-10", "--end", "2026-02-01"],
+                 ["--start", "2025-01-01", "--end", "2026-12-31"]):
+        with pytest.raises(SystemExit):
+            cm.main(["--root", s.root, "--out", str(tmp_path / "o"), *args])
+    assert s.log == []

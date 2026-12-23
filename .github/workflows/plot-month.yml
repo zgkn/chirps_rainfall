@@ -1,19 +1,29 @@
-name: CHIRPS monthly mean
+name: CHIRPS mean rainfall of a period
 
-# Averages the CHIRPS v3.0 daily files of one month over the sat_rainfall domain (84-156E, 12S-50N), draws the map next to the
-# official CHC monthly product as a check, and publishes the picture and a report to the branch `plot-out` (one force-pushed
-# commit). One file at a time, spaced out, deleted after use. No secrets. The run fails unless every daily file was found.
+# Averages the CHIRPS v3.0 daily files of a month (or any start..end period) over the sat_rainfall domain (84-156E, 12S-50N).
+# Each day uses the final `sat` file when it exists and the preliminary file otherwise (stream auto); the report and the picture
+# say which days were preliminary. For a whole month the map is drawn next to the official CHC monthly product as a check.
+# The picture and a report go to a branch of their own, `plot-<period>` (one force-pushed commit), so earlier results are kept.
+# One file at a time, spaced out, deleted after use. No secrets. The run fails unless every day of the period was found.
 on:
   workflow_dispatch:
     inputs:
       month:
-        description: "Month, YYYY-MM"
+        description: "Month, YYYY-MM (used when start and end are blank)"
         default: "2026-10"
+      start:
+        description: "First day, YYYY-MM-DD (optional; needs end)"
+        required: false
+        default: ""
+      end:
+        description: "Last day, YYYY-MM-DD, inclusive (optional; needs start)"
+        required: false
+        default: ""
       stream:
-        description: "sat = final daily (complete in the 3rd week of the next month), rnl = final ERA5-split, prelim = about 2 days late"
+        description: "auto = final sat, preliminary for days without a final file; sat = final only; rnl = final ERA5-split; prelim = preliminary only"
         type: choice
-        options: [sat, rnl, prelim]
-        default: sat
+        options: [auto, sat, rnl, prelim]
+        default: auto
 
 permissions:
   contents: write           # only for the `plot-out` branch
@@ -44,10 +54,17 @@ jobs:
         continue-on-error: true
         env:
           MONTH: ${{ inputs.month }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
           STREAM: ${{ inputs.stream }}
-        run: python chirps_month.py --month "${MONTH:-2026-10}" --stream "${STREAM:-sat}" --assets model_forecast --out out
+        run: |
+          if [ -n "$START" ] || [ -n "$END" ]; then
+            python chirps_month.py --start "$START" --end "$END" --stream "${STREAM:-auto}" --assets model_forecast --out out
+          else
+            python chirps_month.py --month "${MONTH:-2026-10}" --stream "${STREAM:-auto}" --assets model_forecast --out out
+          fi
 
-      - name: Publish to the plot-out branch
+      - name: Publish to the branch of the period
         if: ${{ !cancelled() }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -63,10 +80,11 @@ jobs:
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
           git checkout -q --orphan latest
           git add -A
-          git commit -q -m "CHIRPS $(jq -r '"\(.month) \(.stream): \(.status), \(.days_used // 0) days"' report.json)"
+          git commit -q -m "CHIRPS $(jq -r '"\(.label) \(.stream): \(.status), \(.days_used // 0) days, \(.days_prelim | length) preliminary"' report.json)"
+          branch="plot-$(jq -r '.label' report.json)"
           auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
           echo "::add-mask::$auth"
-          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push -q --force origin latest:plot-out
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push -q --force origin "latest:${branch}"
 
-      - name: Fail unless the whole month was averaged
+      - name: Fail unless every day of the period was found
         run: jq -e '.status == "ok"' out/report.json
