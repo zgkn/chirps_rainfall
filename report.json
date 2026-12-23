@@ -1,0 +1,277 @@
+{
+ "label": "2026-11-16_2026-12-15",
+ "period": {
+  "start": "2026-11-16",
+  "end": "2026-12-15",
+  "days": 30
+ },
+ "stream": "auto",
+ "streams_tried_in_order": [
+  "sat",
+  "prelim"
+ ],
+ "root": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/",
+ "domain_west_south_east_north": [
+  84.0,
+  -12.0,
+  156.0,
+  50.0
+ ],
+ "status": "ok",
+ "days_used": 30,
+ "days_final": [
+  "2026-11-16",
+  "2026-11-17",
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-21",
+  "2026-11-22",
+  "2026-11-23",
+  "2026-11-24",
+  "2026-11-25",
+  "2026-11-26",
+  "2026-11-27",
+  "2026-11-28",
+  "2026-11-29",
+  "2026-11-30"
+ ],
+ "days_prelim": [
+  "2026-12-01",
+  "2026-12-02",
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-05",
+  "2026-12-06",
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-10",
+  "2026-12-11",
+  "2026-12-12",
+  "2026-12-13",
+  "2026-12-14",
+  "2026-12-15"
+ ],
+ "days_missing": [],
+ "grid": {
+  "nodata": null,
+  "dtype": "float32",
+  "crs": "EPSG:4326",
+  "global_shape": [
+   2400,
+   7200
+  ],
+  "d": 0.05,
+  "lon_w": 84.000004,
+  "lat_n": 50.0,
+  "lon_e": 156.000005,
+  "lat_s": -12.000001
+ },
+ "cells": 1785600,
+ "cells_with_data": 707518,
+ "land_share": 0.3962,
+ "days_per_cell": {
+  "min": 30,
+  "max": 30
+ },
+ "domain_mean_mm_per_day": 2.573,
+ "per_day": [
+  {
+   "day": "2026-11-16",
+   "stream": "sat",
+   "domain_mean_mm": 2.208,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-11-17",
+   "stream": "sat",
+   "domain_mean_mm": 3.073,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-11-18",
+   "stream": "sat",
+   "domain_mean_mm": 3.401,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-11-19",
+   "stream": "sat",
+   "domain_mean_mm": 3.484,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-11-20",
+   "stream": "sat",
+   "domain_mean_mm": 2.798,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-11-21",
+   "stream": "sat",
+   "domain_mean_mm": 2.103,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-11-22",
+   "stream": "sat",
+   "domain_mean_mm": 1.63,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-11-23",
+   "stream": "sat",
+   "domain_mean_mm": 2.793,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-11-24",
+   "stream": "sat",
+   "domain_mean_mm": 3.16,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-11-25",
+   "stream": "sat",
+   "domain_mean_mm": 2.182,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-11-26",
+   "stream": "sat",
+   "domain_mean_mm": 2.282,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-11-27",
+   "stream": "sat",
+   "domain_mean_mm": 2.402,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-11-28",
+   "stream": "sat",
+   "domain_mean_mm": 2.399,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-11-29",
+   "stream": "sat",
+   "domain_mean_mm": 2.36,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-11-30",
+   "stream": "sat",
+   "domain_mean_mm": 2.233,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-12-01",
+   "stream": "prelim",
+   "domain_mean_mm": 2.255,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-12-02",
+   "stream": "prelim",
+   "domain_mean_mm": 2.007,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-12-03",
+   "stream": "prelim",
+   "domain_mean_mm": 2.917,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-12-04",
+   "stream": "prelim",
+   "domain_mean_mm": 2.455,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-12-05",
+   "stream": "prelim",
+   "domain_mean_mm": 2.878,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-12-06",
+   "stream": "prelim",
+   "domain_mean_mm": 3.024,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-12-07",
+   "stream": "prelim",
+   "domain_mean_mm": 3.509,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-12-08",
+   "stream": "prelim",
+   "domain_mean_mm": 2.225,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-12-09",
+   "stream": "prelim",
+   "domain_mean_mm": 1.95,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-12-10",
+   "stream": "prelim",
+   "domain_mean_mm": 2.45,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-12-11",
+   "stream": "prelim",
+   "domain_mean_mm": 2.612,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-12-12",
+   "stream": "prelim",
+   "domain_mean_mm": 3.014,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-12-13",
+   "stream": "prelim",
+   "domain_mean_mm": 2.924,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-12-14",
+   "stream": "prelim",
+   "domain_mean_mm": 2.065,
+   "cells_with_data": 707518
+  },
+  {
+   "day": "2026-12-15",
+   "stream": "prelim",
+   "domain_mean_mm": 2.386,
+   "cells_with_data": 707518
+  }
+ ],
+ "max_mean_mm_per_day": {
+  "value": 33.82,
+  "lat": -3.875,
+  "lon": 134.825
+ },
+ "total_mm": {
+  "max": 1014.5,
+  "mean": 69.4
+ },
+ "crosscheck_vs_official_monthly": {
+  "skipped": "only for a whole calendar month with every day found"
+ },
+ "message": "30 daily files averaged, 15 of them preliminary, domain mean 2.573 mm/day over land (40% of the cells)",
+ "requests": 48,
+ "megabytes": 352.2,
+ "seconds": 41
+}
