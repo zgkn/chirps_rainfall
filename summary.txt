@@ -1,0 +1,50 @@
+probe at 2026-12-23T02:12Z of https://data.chc.ucsb.edu/products/CHIRPS/v3.0/
+35 index pages asked, 35 answered 200 (200, 200, 200, 200, 200, 200 ...)
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/  dirs(12): 2-monthly/ 3-monthly/ 4-monthly/ 5-monthly/ 6-monthly/ annual/ daily/ dekads/ diagnostics/ monthly/ pentads/ prelim/ | files(2): README-CHIRPSv3.0.txt recentfiles.txt ... README-CHIRPSv3.0.txt recentfiles.txt
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/  dirs(2): final/ prelim/ | files(1): readme.txt ... readme.txt
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/dekads/  dirs(3): africa/ global/ latam/
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/  dirs(3): africa/ global/ latam/
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/pentads/  dirs(3): africa/ global/ latam/
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/  dirs(3): dekads/ monthly/ pentads/
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/  dirs(2): rnl/ sat/ | files(1): readme.txt ... readme.txt
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/prelim/  dirs(1): sat/ | files(1): readme.txt ... readme.txt
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/dekads/global/  dirs(3): bils/ netcdf/ tifs/
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/  dirs(4): bils/ cogs/ netcdf/ tifs/
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/pentads/global/  dirs(4): bils/ cogs/ netcdf/ tifs/
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/dekads/  dirs(3): africa/ global/ latam/
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/monthly/  dirs(2): global/ latam/
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/pentads/  dirs(3): africa/ global/ latam/
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl/  dirs(49): 1981/ 1982/ 1983/ 1984/ 1985/ 1986/ 1987/ 1988/ 1989/ 1990/ 1991/ 1992/ 1993/ 1994/ ...
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/  dirs(32): 1998/ 1999/ 2000/ 2001/ 2002/ 2003/ 2004/ 2005/ 2006/ 2007/ 2008/ 2009/ 2010/ 2011/ ...
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/prelim/sat/  dirs(3): 2025/ 2026/ netcdf/
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/dekads/global/netcdf/  dirs(0):  | files(46): chirps-v3.0.1981.dekads.nc chirps-v3.0.1982.dekads.nc ... chirps-v3.0.2025.dekads.nc chirps-v3.0.2026.dekads.nc
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/dekads/global/tifs/  dirs(0):  | files(1653): chirps-v3.0.1981.01.1.tif chirps-v3.0.1981.01.2.tif ... chirps-v3.0.2026.11.2.tif chirps-v3.0.2026.11.3.tif
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/netcdf/  dirs(1): by_year/ | files(1): chirps-v3.0.monthly.nc ... chirps-v3.0.monthly.nc
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/tifs/  dirs(0):  | files(551): chirps-v3.0.1981.01.tif chirps-v3.0.1981.02.tif ... chirps-v3.0.2026.10.tif chirps-v3.0.2026.11.tif
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/pentads/global/netcdf/  dirs(0):  | files(46): chirps-v3.0.1981.pentads.nc chirps-v3.0.1982.pentads.nc ... chirps-v3.0.2025.pentads.nc chirps-v3.0.2026.pentads.nc
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/pentads/global/tifs/  dirs(0):  | files(1984): chirps-v3.0.1981.01.1.tif chirps-v3.0.1981.01.2.tif ... chirps-v3.0.2008.07.3.tif chirps-v3.0.2008.07.4.tif
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/dekads/global/  dirs(1): tifs/
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/monthly/global/  dirs(1): tifs/
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/pentads/global/  dirs(1): tifs/
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl/netcdf/  dirs(2): byMonth/ byYear/
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl/2026/  dirs(0):  | files(334): chirps-v3.0.rnl.2026.01.01.tif chirps-v3.0.rnl.2026.01.02.tif ... chirps-v3.0.rnl.2026.11.29.tif chirps-v3.0.rnl.2026.11.30.tif
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/netcdf/  dirs(2): byMonth/ byYear/
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/2026/  dirs(0):  | files(334): chirps-v3.0.sat.2026.01.01.tif chirps-v3.0.sat.2026.01.02.tif ... chirps-v3.0.sat.2026.11.29.tif chirps-v3.0.sat.2026.11.30.tif
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/prelim/sat/netcdf/  dirs(1): byYear/
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/prelim/sat/2026/  dirs(0):  | files(349): chirps-v3.0.prelim.2026.01.01.tif chirps-v3.0.prelim.2026.01.02.tif ... chirps-v3.0.prelim.2026.12.14.tif chirps-v3.0.prelim.2026.12.15.tif
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/dekads/global/tifs/  dirs(0):  | files(71): chirps-v3.0.2025.01.1.tif chirps-v3.0.2025.01.2.tif ... chirps-v3.0.2026.12.1.tif ug
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/monthly/global/tifs/  dirs(0):  | files(22): chirps-v3.0.2025.01.tif chirps-v3.0.2025.02.tif ... chirps-v3.0.2026.10.tif chirps-v3.0.2026.11.tif
+[200] https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/pentads/global/tifs/  dirs(0):  | files(141): chirps-v3.0.2025.01.1.tif chirps-v3.0.2025.01.2.tif ... chirps-v3.0.2026.12.2.tif chirps-v3.0.2026.12.3.tif
+NEWEST in https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl/2026/: chirps-v3.0.rnl.2026.11.30.tif (day 2026-11-30, 23 days before today) [200] 14479072 bytes, uploaded 2026-12-16 20:25Z = 16 days after the observed day
+NEWEST in https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/2026/: chirps-v3.0.sat.2026.11.30.tif (day 2026-11-30, 23 days before today) [200] 11433944 bytes, uploaded 2026-12-16 21:21Z = 16 days after the observed day
+NEWEST in https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/prelim/sat/2026/: chirps-v3.0.prelim.2026.12.15.tif (day 2026-12-15, 8 days before today) [200] 11312900 bytes, uploaded 2026-12-17 16:57Z = 2 days after the observed day
+2026-10 check [200] 18086630 bytes, modified Fri, 13 Nov 2026 21:30:47 GMT: https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl/2026/chirps-v3.0.rnl.2026.10.01.tif
+2026-10 check [200] 16004662 bytes, modified Fri, 13 Nov 2026 21:30:59 GMT: https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl/2026/chirps-v3.0.rnl.2026.10.15.tif
+2026-10 check [200] 14801024 bytes, modified Fri, 13 Nov 2026 21:31:14 GMT: https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl/2026/chirps-v3.0.rnl.2026.10.31.tif
+2026-10 check [200] 14734584 bytes, modified Wed, 18 Nov 2026 16:44:13 GMT: https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/2026/chirps-v3.0.sat.2026.10.01.tif
+2026-10 check [200] 13181362 bytes, modified Wed, 18 Nov 2026 16:44:27 GMT: https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/2026/chirps-v3.0.sat.2026.10.15.tif
+2026-10 check [200] 11677588 bytes, modified Wed, 18 Nov 2026 16:44:45 GMT: https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/2026/chirps-v3.0.sat.2026.10.31.tif
+2026-10 check [200] 14547642 bytes, modified Wed, 07 Oct 2026 15:59:14 GMT: https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/prelim/sat/2026/chirps-v3.0.prelim.2026.10.01.tif
+2026-10 check [200] 12544326 bytes, modified Mon, 19 Oct 2026 17:23:00 GMT: https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/prelim/sat/2026/chirps-v3.0.prelim.2026.10.15.tif
+2026-10 check [200] 11671248 bytes, modified Mon, 02 Nov 2026 20:31:51 GMT: https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/prelim/sat/2026/chirps-v3.0.prelim.2026.10.31.tif
+README [200] 7548 characters

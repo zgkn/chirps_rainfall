@@ -1,0 +1,666 @@
+{
+ "root": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/",
+ "at": "2026-12-23T02:12Z",
+ "pages": [
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/",
+   "status": 200,
+   "dirs": [
+    "2-monthly/",
+    "3-monthly/",
+    "4-monthly/",
+    "5-monthly/",
+    "6-monthly/",
+    "annual/",
+    "daily/",
+    "dekads/",
+    "diagnostics/",
+    "monthly/",
+    "pentads/",
+    "prelim/"
+   ],
+   "n_dirs": 12,
+   "n_files": 2,
+   "files_first": [
+    "README-CHIRPSv3.0.txt",
+    "recentfiles.txt"
+   ],
+   "files_last": [
+    "README-CHIRPSv3.0.txt",
+    "recentfiles.txt"
+   ]
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/",
+   "status": 200,
+   "dirs": [
+    "final/",
+    "prelim/"
+   ],
+   "n_dirs": 2,
+   "n_files": 1,
+   "files_first": [
+    "readme.txt"
+   ],
+   "files_last": [
+    "readme.txt"
+   ]
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/dekads/",
+   "status": 200,
+   "dirs": [
+    "africa/",
+    "global/",
+    "latam/"
+   ],
+   "n_dirs": 3,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/",
+   "status": 200,
+   "dirs": [
+    "africa/",
+    "global/",
+    "latam/"
+   ],
+   "n_dirs": 3,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/pentads/",
+   "status": 200,
+   "dirs": [
+    "africa/",
+    "global/",
+    "latam/"
+   ],
+   "n_dirs": 3,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/",
+   "status": 200,
+   "dirs": [
+    "dekads/",
+    "monthly/",
+    "pentads/"
+   ],
+   "n_dirs": 3,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/",
+   "status": 200,
+   "dirs": [
+    "rnl/",
+    "sat/"
+   ],
+   "n_dirs": 2,
+   "n_files": 1,
+   "files_first": [
+    "readme.txt"
+   ],
+   "files_last": [
+    "readme.txt"
+   ]
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/prelim/",
+   "status": 200,
+   "dirs": [
+    "sat/"
+   ],
+   "n_dirs": 1,
+   "n_files": 1,
+   "files_first": [
+    "readme.txt"
+   ],
+   "files_last": [
+    "readme.txt"
+   ]
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/dekads/global/",
+   "status": 200,
+   "dirs": [
+    "bils/",
+    "netcdf/",
+    "tifs/"
+   ],
+   "n_dirs": 3,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/",
+   "status": 200,
+   "dirs": [
+    "bils/",
+    "cogs/",
+    "netcdf/",
+    "tifs/"
+   ],
+   "n_dirs": 4,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/pentads/global/",
+   "status": 200,
+   "dirs": [
+    "bils/",
+    "cogs/",
+    "netcdf/",
+    "tifs/"
+   ],
+   "n_dirs": 4,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/dekads/",
+   "status": 200,
+   "dirs": [
+    "africa/",
+    "global/",
+    "latam/"
+   ],
+   "n_dirs": 3,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/monthly/",
+   "status": 200,
+   "dirs": [
+    "global/",
+    "latam/"
+   ],
+   "n_dirs": 2,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/pentads/",
+   "status": 200,
+   "dirs": [
+    "africa/",
+    "global/",
+    "latam/"
+   ],
+   "n_dirs": 3,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl/",
+   "status": 200,
+   "dirs": [
+    "1981/",
+    "1982/",
+    "1983/",
+    "1984/",
+    "1985/",
+    "1986/",
+    "1987/",
+    "1988/",
+    "1989/",
+    "1990/",
+    "1991/",
+    "1992/",
+    "1993/",
+    "1994/",
+    "1995/",
+    "1996/",
+    "1997/",
+    "1998/",
+    "1999/",
+    "2000/",
+    "2001/",
+    "2002/",
+    "2003/",
+    "2004/",
+    "2005/",
+    "2006/",
+    "2007/",
+    "2008/",
+    "2009/",
+    "2010/",
+    "2011/",
+    "2012/",
+    "2013/",
+    "2014/",
+    "2015/",
+    "2016/",
+    "2017/",
+    "2018/",
+    "2019/",
+    "2020/"
+   ],
+   "n_dirs": 49,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/",
+   "status": 200,
+   "dirs": [
+    "1998/",
+    "1999/",
+    "2000/",
+    "2001/",
+    "2002/",
+    "2003/",
+    "2004/",
+    "2005/",
+    "2006/",
+    "2007/",
+    "2008/",
+    "2009/",
+    "2010/",
+    "2011/",
+    "2012/",
+    "2013/",
+    "2014/",
+    "2015/",
+    "2016/",
+    "2017/",
+    "2018/",
+    "2019/",
+    "2020/",
+    "2021/",
+    "2022/",
+    "2023/",
+    "2024/",
+    "2025/",
+    "2026/",
+    "cogs/",
+    "netcdf/",
+    "p25/"
+   ],
+   "n_dirs": 32,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/prelim/sat/",
+   "status": 200,
+   "dirs": [
+    "2025/",
+    "2026/",
+    "netcdf/"
+   ],
+   "n_dirs": 3,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/dekads/global/netcdf/",
+   "status": 200,
+   "dirs": [],
+   "n_dirs": 0,
+   "n_files": 46,
+   "files_first": [
+    "chirps-v3.0.1981.dekads.nc",
+    "chirps-v3.0.1982.dekads.nc",
+    "chirps-v3.0.1983.dekads.nc",
+    "chirps-v3.0.1984.dekads.nc"
+   ],
+   "files_last": [
+    "chirps-v3.0.2023.dekads.nc",
+    "chirps-v3.0.2024.dekads.nc",
+    "chirps-v3.0.2025.dekads.nc",
+    "chirps-v3.0.2026.dekads.nc"
+   ]
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/dekads/global/tifs/",
+   "status": 200,
+   "dirs": [],
+   "n_dirs": 0,
+   "n_files": 1653,
+   "files_first": [
+    "chirps-v3.0.1981.01.1.tif",
+    "chirps-v3.0.1981.01.2.tif",
+    "chirps-v3.0.1981.01.3.tif",
+    "chirps-v3.0.1981.02.1.tif"
+   ],
+   "files_last": [
+    "chirps-v3.0.2026.10.3.tif",
+    "chirps-v3.0.2026.11.1.tif",
+    "chirps-v3.0.2026.11.2.tif",
+    "chirps-v3.0.2026.11.3.tif"
+   ]
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/netcdf/",
+   "status": 200,
+   "dirs": [
+    "by_year/"
+   ],
+   "n_dirs": 1,
+   "n_files": 1,
+   "files_first": [
+    "chirps-v3.0.monthly.nc"
+   ],
+   "files_last": [
+    "chirps-v3.0.monthly.nc"
+   ]
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/tifs/",
+   "status": 200,
+   "dirs": [],
+   "n_dirs": 0,
+   "n_files": 551,
+   "files_first": [
+    "chirps-v3.0.1981.01.tif",
+    "chirps-v3.0.1981.02.tif",
+    "chirps-v3.0.1981.03.tif",
+    "chirps-v3.0.1981.04.tif"
+   ],
+   "files_last": [
+    "chirps-v3.0.2026.08.tif",
+    "chirps-v3.0.2026.09.tif",
+    "chirps-v3.0.2026.10.tif",
+    "chirps-v3.0.2026.11.tif"
+   ]
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/pentads/global/netcdf/",
+   "status": 200,
+   "dirs": [],
+   "n_dirs": 0,
+   "n_files": 46,
+   "files_first": [
+    "chirps-v3.0.1981.pentads.nc",
+    "chirps-v3.0.1982.pentads.nc",
+    "chirps-v3.0.1983.pentads.nc",
+    "chirps-v3.0.1984.pentads.nc"
+   ],
+   "files_last": [
+    "chirps-v3.0.2023.pentads.nc",
+    "chirps-v3.0.2024.pentads.nc",
+    "chirps-v3.0.2025.pentads.nc",
+    "chirps-v3.0.2026.pentads.nc"
+   ]
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/pentads/global/tifs/",
+   "status": 200,
+   "dirs": [],
+   "n_dirs": 0,
+   "n_files": 1984,
+   "files_first": [
+    "chirps-v3.0.1981.01.1.tif",
+    "chirps-v3.0.1981.01.2.tif",
+    "chirps-v3.0.1981.01.3.tif",
+    "chirps-v3.0.1981.01.4.tif"
+   ],
+   "files_last": [
+    "chirps-v3.0.2008.07.1.tif",
+    "chirps-v3.0.2008.07.2.tif",
+    "chirps-v3.0.2008.07.3.tif",
+    "chirps-v3.0.2008.07.4.tif"
+   ]
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/dekads/global/",
+   "status": 200,
+   "dirs": [
+    "tifs/"
+   ],
+   "n_dirs": 1,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/monthly/global/",
+   "status": 200,
+   "dirs": [
+    "tifs/"
+   ],
+   "n_dirs": 1,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/pentads/global/",
+   "status": 200,
+   "dirs": [
+    "tifs/"
+   ],
+   "n_dirs": 1,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl/netcdf/",
+   "status": 200,
+   "dirs": [
+    "byMonth/",
+    "byYear/"
+   ],
+   "n_dirs": 2,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl/2026/",
+   "status": 200,
+   "dirs": [],
+   "n_dirs": 0,
+   "n_files": 334,
+   "files_first": [
+    "chirps-v3.0.rnl.2026.01.01.tif",
+    "chirps-v3.0.rnl.2026.01.02.tif",
+    "chirps-v3.0.rnl.2026.01.03.tif",
+    "chirps-v3.0.rnl.2026.01.04.tif"
+   ],
+   "files_last": [
+    "chirps-v3.0.rnl.2026.11.27.tif",
+    "chirps-v3.0.rnl.2026.11.28.tif",
+    "chirps-v3.0.rnl.2026.11.29.tif",
+    "chirps-v3.0.rnl.2026.11.30.tif"
+   ]
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/netcdf/",
+   "status": 200,
+   "dirs": [
+    "byMonth/",
+    "byYear/"
+   ],
+   "n_dirs": 2,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/2026/",
+   "status": 200,
+   "dirs": [],
+   "n_dirs": 0,
+   "n_files": 334,
+   "files_first": [
+    "chirps-v3.0.sat.2026.01.01.tif",
+    "chirps-v3.0.sat.2026.01.02.tif",
+    "chirps-v3.0.sat.2026.01.03.tif",
+    "chirps-v3.0.sat.2026.01.04.tif"
+   ],
+   "files_last": [
+    "chirps-v3.0.sat.2026.11.27.tif",
+    "chirps-v3.0.sat.2026.11.28.tif",
+    "chirps-v3.0.sat.2026.11.29.tif",
+    "chirps-v3.0.sat.2026.11.30.tif"
+   ]
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/prelim/sat/netcdf/",
+   "status": 200,
+   "dirs": [
+    "byYear/"
+   ],
+   "n_dirs": 1,
+   "n_files": 0,
+   "files_first": [],
+   "files_last": []
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/prelim/sat/2026/",
+   "status": 200,
+   "dirs": [],
+   "n_dirs": 0,
+   "n_files": 349,
+   "files_first": [
+    "chirps-v3.0.prelim.2026.01.01.tif",
+    "chirps-v3.0.prelim.2026.01.02.tif",
+    "chirps-v3.0.prelim.2026.01.03.tif",
+    "chirps-v3.0.prelim.2026.01.04.tif"
+   ],
+   "files_last": [
+    "chirps-v3.0.prelim.2026.12.12.tif",
+    "chirps-v3.0.prelim.2026.12.13.tif",
+    "chirps-v3.0.prelim.2026.12.14.tif",
+    "chirps-v3.0.prelim.2026.12.15.tif"
+   ]
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/dekads/global/tifs/",
+   "status": 200,
+   "dirs": [],
+   "n_dirs": 0,
+   "n_files": 71,
+   "files_first": [
+    "chirps-v3.0.2025.01.1.tif",
+    "chirps-v3.0.2025.01.2.tif",
+    "chirps-v3.0.2025.01.3.tif",
+    "chirps-v3.0.2025.02.1.tif"
+   ],
+   "files_last": [
+    "chirps-v3.0.2026.11.2.tif",
+    "chirps-v3.0.2026.11.3.tif",
+    "chirps-v3.0.2026.12.1.tif",
+    "ug"
+   ]
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/monthly/global/tifs/",
+   "status": 200,
+   "dirs": [],
+   "n_dirs": 0,
+   "n_files": 22,
+   "files_first": [
+    "chirps-v3.0.2025.01.tif",
+    "chirps-v3.0.2025.02.tif",
+    "chirps-v3.0.2025.03.tif",
+    "chirps-v3.0.2025.04.tif"
+   ],
+   "files_last": [
+    "chirps-v3.0.2026.08.tif",
+    "chirps-v3.0.2026.09.tif",
+    "chirps-v3.0.2026.10.tif",
+    "chirps-v3.0.2026.11.tif"
+   ]
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/pentads/global/tifs/",
+   "status": 200,
+   "dirs": [],
+   "n_dirs": 0,
+   "n_files": 141,
+   "files_first": [
+    "chirps-v3.0.2025.01.1.tif",
+    "chirps-v3.0.2025.01.2.tif",
+    "chirps-v3.0.2025.01.3.tif",
+    "chirps-v3.0.2025.01.4.tif"
+   ],
+   "files_last": [
+    "chirps-v3.0.2026.11.6.tif",
+    "chirps-v3.0.2026.12.1.tif",
+    "chirps-v3.0.2026.12.2.tif",
+    "chirps-v3.0.2026.12.3.tif"
+   ]
+  }
+ ],
+ "month_checks": [
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl/2026/chirps-v3.0.rnl.2026.10.01.tif",
+   "status": 200,
+   "bytes": "18086630",
+   "last_modified": "Fri, 13 Nov 2026 21:30:47 GMT"
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl/2026/chirps-v3.0.rnl.2026.10.15.tif",
+   "status": 200,
+   "bytes": "16004662",
+   "last_modified": "Fri, 13 Nov 2026 21:30:59 GMT"
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl/2026/chirps-v3.0.rnl.2026.10.31.tif",
+   "status": 200,
+   "bytes": "14801024",
+   "last_modified": "Fri, 13 Nov 2026 21:31:14 GMT"
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/2026/chirps-v3.0.sat.2026.10.01.tif",
+   "status": 200,
+   "bytes": "14734584",
+   "last_modified": "Wed, 18 Nov 2026 16:44:13 GMT"
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/2026/chirps-v3.0.sat.2026.10.15.tif",
+   "status": 200,
+   "bytes": "13181362",
+   "last_modified": "Wed, 18 Nov 2026 16:44:27 GMT"
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/2026/chirps-v3.0.sat.2026.10.31.tif",
+   "status": 200,
+   "bytes": "11677588",
+   "last_modified": "Wed, 18 Nov 2026 16:44:45 GMT"
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/prelim/sat/2026/chirps-v3.0.prelim.2026.10.01.tif",
+   "status": 200,
+   "bytes": "14547642",
+   "last_modified": "Wed, 07 Oct 2026 15:59:14 GMT"
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/prelim/sat/2026/chirps-v3.0.prelim.2026.10.15.tif",
+   "status": 200,
+   "bytes": "12544326",
+   "last_modified": "Mon, 19 Oct 2026 17:23:00 GMT"
+  },
+  {
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/prelim/sat/2026/chirps-v3.0.prelim.2026.10.31.tif",
+   "status": 200,
+   "bytes": "11671248",
+   "last_modified": "Mon, 02 Nov 2026 20:31:51 GMT"
+  }
+ ],
+ "readme_status": 200
+}
