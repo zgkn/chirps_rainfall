@@ -195,7 +195,7 @@ def draw(left, right, meta, title, subtitle, left_label, right_label, coast, out
     norm = BoundaryNorm([0] + BINS + [1e9], cmap.N)
     extent = [meta["lon_w"], meta["lon_e"], meta["lat_s"], meta["lat_n"]]
     panels = [(left, left_label)] + ([(right, right_label)] if right is not None else [])
-    fig, axes = plt.subplots(1, len(panels), figsize=(max(9.5, 7.6 * len(panels)), 6.4), constrained_layout=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(panels), figsize=(7.6 * len(panels), 6.6), constrained_layout=True, squeeze=False)
     for ax, (field, label) in zip(axes[0], panels):
         ax.set_facecolor("#e8e8e6")                                      # the ocean has no CHIRPS data: it stays grey
         im = ax.imshow(field, extent=extent, origin="upper", cmap=cmap, norm=norm, interpolation="nearest", aspect="auto")
