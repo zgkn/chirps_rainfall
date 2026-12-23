@@ -1,0 +1,72 @@
+name: CHIRPS monthly mean
+
+# Averages the CHIRPS v3.0 daily files of one month over the sat_rainfall domain (84-156E, 12S-50N), draws the map next to the
+# official CHC monthly product as a check, and publishes the picture and a report to the branch `plot-out` (one force-pushed
+# commit). One file at a time, spaced out, deleted after use. No secrets. The run fails unless every daily file was found.
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month, YYYY-MM"
+        default: "2026-10"
+      stream:
+        description: "sat = final daily (complete in the 3rd week of the next month), rnl = final ERA5-split, prelim = about 2 days late"
+        type: choice
+        options: [sat, rnl, prelim]
+        default: sat
+
+permissions:
+  contents: write           # only for the `plot-out` branch
+
+concurrency:
+  group: chirps-month
+  cancel-in-progress: false
+
+jobs:
+  plot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: zgkn/model_forecast
+          path: model_forecast
+          sparse-checkout: coastlines.geojson
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Average the month
+        continue-on-error: true
+        env:
+          MONTH: ${{ inputs.month }}
+          STREAM: ${{ inputs.stream }}
+        run: python chirps_month.py --month "${MONTH:-2026-10}" --stream "${STREAM:-sat}" --assets model_forecast --out out
+
+      - name: Publish to the plot-out branch
+        if: ${{ !cancelled() }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s out/report.json ]; then
+            echo "::warning title=chirps::no report was written"
+            exit 0
+          fi
+          cd out
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git checkout -q --orphan latest
+          git add -A
+          git commit -q -m "CHIRPS $(jq -r '"\(.month) \(.stream): \(.status), \(.days_used // 0) days"' report.json)"
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push -q --force origin latest:plot-out
+
+      - name: Fail unless the whole month was averaged
+        run: jq -e '.status == "ok"' out/report.json
