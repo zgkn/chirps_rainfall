@@ -26,6 +26,7 @@ import json
 import os
 import sys
 import tempfile
+import textwrap
 import time
 import urllib.error
 import urllib.request
@@ -184,6 +185,7 @@ def lines_of(gj):
 
 
 def draw(left, right, meta, title, subtitle, left_label, right_label, coast, out_png):
+    """Draw one or two maps. Returns True when the whole title fits inside the picture (the text is wrapped until it does)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -193,7 +195,7 @@ def draw(left, right, meta, title, subtitle, left_label, right_label, coast, out
     norm = BoundaryNorm([0] + BINS + [1e9], cmap.N)
     extent = [meta["lon_w"], meta["lon_e"], meta["lat_s"], meta["lat_n"]]
     panels = [(left, left_label)] + ([(right, right_label)] if right is not None else [])
-    fig, axes = plt.subplots(1, len(panels), figsize=(7.6 * len(panels), 6.0), constrained_layout=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(panels), figsize=(max(9.5, 7.6 * len(panels)), 6.4), constrained_layout=True, squeeze=False)
     for ax, (field, label) in zip(axes[0], panels):
         ax.set_facecolor("#e8e8e6")                                      # the ocean has no CHIRPS data: it stays grey
         im = ax.imshow(field, extent=extent, origin="upper", cmap=cmap, norm=norm, interpolation="nearest", aspect="auto")
@@ -207,9 +209,17 @@ def draw(left, right, meta, title, subtitle, left_label, right_label, coast, out
         ax.set_ylabel("latitude (N)")
         ax.grid(color="white", lw=0.4, alpha=0.6)
         fig.colorbar(im, ax=ax, shrink=0.8, pad=0.01, ticks=BINS).ax.set_title("mm/day", fontsize=8)
-    fig.suptitle(f"{title}\n{subtitle}", fontsize=12)
+    head = fig.suptitle("", fontsize=12)
+    renderer = fig.canvas.get_renderer()
+    fits = False
+    for width in range(140, 24, -6):                                    # wrap narrower until nothing is cut off at the edges
+        head.set_text("\n".join(textwrap.fill(t, width) for t in (title, subtitle)))
+        if head.get_window_extent(renderer).width <= 0.96 * fig.bbox.width:
+            fits = True
+            break
     fig.savefig(out_png, dpi=110)
     plt.close(fig)
+    return fits
 
 
 def compare(a, b):

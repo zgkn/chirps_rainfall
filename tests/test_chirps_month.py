@@ -335,3 +335,14 @@ def test_bad_periods_are_refused_before_anything_is_downloaded(site, tmp_path):
         with pytest.raises(SystemExit):
             cm.main(["--root", s.root, "--out", str(tmp_path / "o"), *args])
     assert s.log == []
+
+
+def test_a_long_title_is_wrapped_so_that_nothing_is_cut_off(tmp_path):
+    a = np.full((124, 144), 2.0, "float32")
+    meta = {"lon_w": 84.0, "lon_e": 156.0, "lat_s": -12.0, "lat_n": 50.0, "d": 0.5}
+    long = ("30 of 30 daily files (15 final, 15 PRELIMINARY (may still be revised)); land only (no ocean data); "
+            "domain 84-156E, 12S-50N, and some more words to make it longer than any figure is wide")
+    # a single panel is the narrowest figure: this is where the subtitle used to be clipped
+    assert cm.draw(a, None, meta, "CHIRPS v3.0: mean daily rainfall, 2026-11-16 to 2026-12-15 (incl. preliminary data)", long,
+                   "mean (mm/day)", None, [], tmp_path / "a.png") is True
+    assert (tmp_path / "a.png").stat().st_size > 10000
