@@ -1,0 +1,54 @@
+name: Probe CHC (CHIRPS v3.0)
+
+# A few spaced requests to CHC's data server to learn the folder layout, file names, size and age of the newest daily file,
+# and whether the daily files of a month exist. The answers go to the branch `probe-out` (one force-pushed commit) and show
+# as annotations. No secrets, no data downloaded.
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month whose daily files are checked, YYYY-MM"
+        default: "2026-10"
+
+permissions:
+  contents: write           # only for the `probe-out` branch
+
+concurrency:
+  group: probe-chc
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probe
+        continue-on-error: true
+        env:
+          MONTH: ${{ inputs.month }}
+        run: python probe_chc.py --out probe_out --month "${MONTH:-2026-10}"
+
+      - name: Publish to the probe-out branch
+        if: ${{ !cancelled() }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s probe_out/summary.txt ]; then
+            echo "::warning title=probe::nothing was written"
+            exit 0
+          fi
+          cd probe_out
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git checkout -q --orphan latest
+          git add -A
+          git commit -q -m "CHC probe $(date -u +%FT%TZ)"
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push -q --force origin latest:probe-out
